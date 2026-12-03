@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0709" />
+  <title>Shaiane, tenho uma pergunta 🖤</title>
+
+  <!-- prévia do link no WhatsApp -->
+  <meta property="og:title" content="Shaiane, tenho uma pergunta… 🖤💀" />
+  <meta property="og:description" content="e o Tico Santa Cruz tá de testemunha 🤘" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --red: #e5484d;
+      --red-dark: #a3151b;
+      --red-soft: rgba(229, 72, 77, .14);
+      --ink: #f2ecee;
+      --muted: #a8979c;
+      --card: rgba(22, 14, 17, .86);
+      --line: rgba(229, 72, 77, .35);
+      color-scheme: dark;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; }
+
+    body {
+      min-height: 100dvh;
+      font-family: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(229, 72, 77, .28), transparent 60%),
+        radial-gradient(ellipse at 50% 120%, rgba(120, 10, 20, .35), transparent 55%),
+        #0b0709;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* caveirinhas subindo no fundo */
+    .bg { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .bg span {
+      position: absolute;
+      bottom: -40px;
+      opacity: .22;
+      filter: grayscale(.3);
+      animation: rise linear infinite;
+    }
+    @keyframes rise { to { transform: translateY(-115vh) rotate(25deg); } }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 30px 22px 24px;
+      text-align: center;
+      box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 24px 70px rgba(0,0,0,.7), 0 0 60px rgba(229, 72, 77, .12);
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; animation: pop .35s cubic-bezier(.2, 1.4, .4, 1); }
+    @keyframes pop { from { opacity: 0; transform: scale(.94) translateY(8px); } }
+
+    .face {
+      font-size: 4.2rem;
+      line-height: 1;
+      margin-bottom: 12px;
+      display: inline-block;
+      animation: bob 1.6s ease-in-out infinite;
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-8px) rotate(5deg); }
+    }
+
+    h1 {
+      font-family: "Metal Mania", "Rubik", serif;
+      font-weight: 400;
+      font-size: clamp(2rem, 9vw, 2.6rem);
+      line-height: 1.08;
+      letter-spacing: .01em;
+      margin-bottom: 10px;
+      text-shadow: 0 0 18px rgba(229, 72, 77, .35);
+    }
+    h1 .name { color: var(--red); }
+
+    .sub { font-size: 1.02rem; color: var(--muted); line-height: 1.45; margin-bottom: 22px; }
+    .sub b { color: var(--ink); }
+
+    /* foto do Tico estilo polaroid colada com fita */
+    .polaroid {
+      position: relative;
+      display: inline-block;
+      background: #f1ebe4;
+      padding: 10px 10px 34px;
+      border-radius: 4px;
+      transform: rotate(-4deg);
+      box-shadow: 0 16px 36px rgba(0,0,0,.6);
+      margin: 6px 0 20px;
+    }
+    .polaroid img {
+      display: block;
+      width: 190px;
+      height: 220px;
+      object-fit: cover;
+      object-position: 50% 20%;
+      filter: grayscale(1) contrast(1.15);
+      background: #222;
+    }
+    .polaroid figcaption {
+      position: absolute;
+      left: 0; right: 0; bottom: 7px;
+      font-family: "Metal Mania", serif;
+      font-size: 1.05rem;
+      color: #1a1012;
+    }
+    .polaroid::before {
+      content: "";
+      position: absolute;
+      top: -10px; left: 50%;
+      width: 80px; height: 22px;
+      margin-left: -40px;
+      background: rgba(229, 72, 77, .75);
+      transform: rotate(3deg);
+    }
+    .polaroid .sticker {
+      position: absolute;
+      right: -18px; bottom: 14px;
+      font-size: 2.2rem;
+      transform: rotate(14deg);
+    }
+    .polaroid.small img { width: 120px; height: 140px; }
+    .polaroid.small { padding: 7px 7px 26px; margin-bottom: 14px; transform: rotate(5deg); }
+    .polaroid.small figcaption { font-size: .9rem; bottom: 5px; }
+
+    button { font-family: inherit; border: none; cursor: pointer; touch-action: manipulation; }
+
+    .btn {
+      background: linear-gradient(180deg, var(--red), var(--red-dark));
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+      padding: 14px 30px;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(229, 72, 77, .35);
+      transition: transform .15s;
+    }
+    .btn:active { transform: scale(.95); }
+
+    /* --- pergunta --- */
+    .buttons {
+      min-height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    #yesBtn {
+      --s: 1;
+      font-size: calc(1.1rem * var(--s));
+      padding: calc(14px * var(--s)) calc(30px * var(--s));
+      transition: font-size .25s, padding .25s, transform .15s;
+      animation: glow 1.6s ease-in-out infinite;
+    }
+    @keyframes glow { 50% { box-shadow: 0 10px 38px rgba(229, 72, 77, .7); } }
+
+    #noBtn {
+      --s: 1;
+      background: #1c1417;
+      color: var(--muted);
+      border: 2px solid #3a2a2f;
+      font-size: calc(1.05rem * var(--s));
+      font-weight: 600;
+      padding: calc(12px * var(--s)) calc(24px * var(--s));
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: font-size .25s, padding .25s;
+    }
+    #sendBtn { white-space: nowrap; padding: 14px 24px;
+    }
+    #noBtn.fugitive {
+      position: fixed;
+      z-index: 50;
+      margin: 0;
+      transition: left .28s cubic-bezier(.3, 1.5, .5, 1), top .28s cubic-bezier(.3, 1.5, .5, 1), font-size .25s, padding .25s;
+    }
+    #noBtn.gave-up {
+      background: linear-gradient(180deg, var(--red), var(--red-dark));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 10px 26px rgba(229, 72, 77, .35);
+    }
+
+    .prize {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 8px 14px;
+      border: 1px dashed #3fbf6f;
+      border-radius: 12px;
+      background: rgba(63, 191, 111, .08);
+      color: #7ee2a4;
+      font-size: .88rem;
+      font-weight: 600;
+    }
+    .prize.taken { text-decoration: line-through; opacity: .55; }
+
+    .status { min-height: 2.6em; margin-top: 12px; font-size: .95rem; color: #ff9a9d; font-weight: 500; }
+    .fine { margin-top: 12px; font-size: .72rem; color: var(--muted); opacity: .75; }
+    .credit { margin-top: 10px; font-size: .62rem; color: var(--muted); opacity: .5; }
+    .credit a { color: inherit; }
+
+    /* --- escolhas --- */
+    .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 6px; }
+    .chip {
+      background: #1a1215;
+      border: 2px solid #33252a;
+      border-radius: 16px;
+      padding: 14px 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink);
+      transition: transform .12s, border-color .2s, background .2s;
+    }
+    .chip .em { display: block; font-size: 1.8rem; margin-bottom: 4px; }
+    .chip small { display: block; font-size: .72rem; color: var(--muted); margin-top: 2px; }
+    .chip:active { transform: scale(.95); }
+    .chip[aria-pressed="true"] { border-color: var(--red); background: var(--red-soft); }
+
+    /* --- ingresso --- */
+    .ticket {
+      position: relative;
+      text-align: left;
+      background: #140d10;
+      border: 2px dashed var(--red);
+      border-radius: 18px;
+      padding: 18px 18px 14px;
+      margin: 6px 0 20px;
+    }
+    .ticket::before, .ticket::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 22px; height: 22px;
+      margin-top: -11px;
+      border-radius: 50%;
+      background: #0b0709;
+      border: 2px dashed var(--red);
+    }
+    .ticket::before { left: -13px; }
+    .ticket::after { right: -13px; }
+    .ticket .tag {
+      font-size: .74rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      color: var(--red);
+      margin-bottom: 4px;
+    }
+    .ticket .show {
+      font-family: "Metal Mania", serif;
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+    .ticket dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: .93rem; }
+    .ticket dt { color: var(--muted); }
+    .ticket dd { font-weight: 600; }
+    .barcode {
+      height: 34px;
+      margin-top: 14px;
+      border-radius: 4px;
+      background: repeating-linear-gradient(90deg,
+        var(--ink) 0 2px, transparent 2px 4px,
+        var(--ink) 4px 5px, transparent 5px 8px,
+        var(--ink) 8px 11px, transparent 11px 13px);
+      opacity: .8;
+    }
+
+    .link { background: none; color: var(--muted); font-size: .9rem; margin-top: 14px; text-decoration: underline; }
+
+    /* confete */
+    .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 100; overflow: hidden; }
+    .confetti span { position: absolute; top: -40px; font-size: 26px; animation: fall linear forwards; }
+    @keyframes fall { to { transform: translate(var(--dx), 110vh) rotate(var(--rot)); } }
+
+    .shake { animation: shake .35s; }
+    @keyframes shake {
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .face, .bg span, #yesBtn { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg" id="bg" aria-hidden="true"></div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <main class="card">
+
+    <!-- 1. intro -->
+    <section class="screen active" id="s-intro">
+      <div class="face">💀</div>
+      <h1>Ei, <span class="name">Shaiane</span>…</h1>
+      <p class="sub">tenho uma pergunta séria pra te fazer.<br>tão séria que eu chamei <b>testemunha</b>:</p>
+      <figure class="polaroid">
+        <img id="ticoImg" alt="Tico Santa Cruz" />
+        <figcaption>o Tico tá vendo 👀</figcaption>
+        <span class="sticker">🤘</span>
+      </figure>
+      <br>
+      <button class="btn" id="startBtn">Manda a pergunta 🖤</button>
+      <p class="credit">foto: Gian Cornachini · <a href="https://commons.wikimedia.org/wiki/File:Tico_Santa_Cruz_(cropped).jpg" target="_blank" rel="noopener">CC BY 2.0</a></p>
+    </section>
+
+    <!-- 2. a pergunta -->
+    <section class="screen" id="s-ask">
+      <div class="face" id="face">🎸</div>
+      <h1>Bora no show do <span class="name">Tico Santa Cruz</span> comigo?</h1>
+      <p class="sub">pensa bem. tem prêmio em jogo 👇</p>
+
+      <div class="prize" id="prize">💸 clicou em NÃO = ganha R$ 1.000,00 no pix</div>
+
+      <div class="buttons">
+        <button class="btn" id="yesBtn">BORA 🤘</button>
+        <button id="noBtn">Não 💸</button>
+      </div>
+
+      <p class="status" id="status" aria-live="polite"></p>
+      <p class="fine">*promoção válida só se você conseguir clicar. boa sorte 😈</p>
+    </section>
+
+    <!-- 3. revelação + look -->
+    <section class="screen" id="s-yes">
+      <div class="face">🖤</div>
+      <h1>Eu sabia.</h1>
+      <p class="sub" id="yesMsg"></p>
+      <p class="sub">segredo: <b>os ingressos já tão comprados.</b> o meu e o teu. 🎟️🎟️<br>(o "não" nunca foi opção, desculpa 🤭)</p>
+      <p class="sub" style="margin-bottom:14px"><b>Agora o mais importante:</b><br>qual vai ser o look?</p>
+      <div class="chips" data-field="look">
+        <button class="chip" data-value="Toda de preto 🖤"><span class="em">🖤</span>Toda de preto<small>clássico nunca erra</small></button>
+        <button class="chip" data-value="Camiseta de banda 👕"><span class="em">👕</span>Camiseta de banda<small>de preferência Detonautas</small></button>
+        <button class="chip" data-value="Delineado borrado 🖤👁️"><span class="em">👁️</span>Delineado borrado<small>emo de 2008 aprovado</small></button>
+        <button class="chip" data-value="Coturno + couro ⛓️"><span class="em">⛓️</span>Coturno + couro<small>modo rockeira braba</small></button>
+        <button class="chip" data-value="Xadrez + all star 🎸"><span class="em">🎸</span>Xadrez + all star<small>grunge nos trinques</small></button>
+        <button class="chip" data-value="Surpresa 😈"><span class="em">😈</span>Surpresa<small>vou ter que esperar</small></button>
+      </div>
+    </section>
+
+    <!-- 4. no show -->
+    <section class="screen" id="s-show">
+      <div class="face">🔥</div>
+      <h1>E lá no show?</h1>
+      <p class="sub">escolhe o plano de ataque</p>
+      <div class="chips" data-field="plano">
+        <button class="chip" data-value="Colado na grade 🤘"><span class="em">🤘</span>Colado na grade<small>suor do Tico na cara</small></button>
+        <button class="chip" data-value="Cantar tudo gritando 🎤"><span class="em">🎤</span>Cantar gritando<small>sem voz no dia seguinte</small></button>
+        <button class="chip" data-value="Cerveja + abraço lá atrás 🍺"><span class="em">🍺</span>Cerveja + abraço<small>vibe tranquila lá atrás</small></button>
+        <button class="chip" data-value="Beijo na música lenta 💋"><span class="em">💋</span>Beijo na lenta<small>clichê obrigatório</small></button>
+        <button class="chip" data-value="Me levar no cavalinho 🐴"><span class="em">🐴</span>No cavalinho<small>tu que aguenta 😅</small></button>
+        <button class="chip" data-value="Tudo isso aí 😈"><span class="em">😈</span>Tudo isso aí<small>combo completo</small></button>
+      </div>
+    </section>
+
+    <!-- 5. ingresso -->
+    <section class="screen" id="s-ticket">
+      <h1>🎟️ Tá confirmado!</h1>
+      <p class="sub">esse é o teu ingresso pro meu coração (e pro show)</p>
+
+      <div class="ticket">
+        <div class="tag" id="tTag">INGRESSO Nº —</div>
+        <div class="show">Tico Santa Cruz 🤘</div>
+        <dl>
+          <dt>Nome</dt><dd>Shaiane + eu 🖤</dd>
+          <dt id="dtData">Quando</dt><dd id="tData"></dd>
+          <dt id="dtLocal">Onde</dt><dd id="tLocal"></dd>
+          <dt>Look</dt><dd id="tLook"></dd>
+          <dt>Plano</dt><dd id="tPlano"></dd>
+          <dt>Pix de R$1000</dt><dd>em processamento desde nunca 💸😂</dd>
+          <dt>Desistir</dt><dd>não pode, os ingressos já tão pagos 💀</dd>
+        </dl>
+        <div class="barcode"></div>
+      </div>
+
+      <button class="btn" id="sendBtn">Confirmar no WhatsApp 🤘</button>
+      <br>
+      <button class="link" id="redoBtn">quero mudar o look</button>
+    </section>
+
+  </main>
+
+  <script>
+    // ====== CONFIGURA AQUI ======
+    // teu número com DDI + DDD, só números. Ex: "5592999999999"
+    // se deixar vazio, o WhatsApp abre pra ela escolher pra quem mandar
+    const WHATSAPP = "";
+    // data e local do show (se deixar vazio, a linha some do ingresso)
+    const DATA = "";
+    const LOCAL = "";
+    // ============================
+
+    const TICO = "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Tico_Santa_Cruz_%28cropped%29.jpg/500px-Tico_Santa_Cruz_%28cropped%29.jpg";
+
+    const $ = (id) => document.getElementById(id);
+    const yesBtn = $("yesBtn");
+    const noBtn = $("noBtn");
+    const face = $("face");
+    const statusEl = $("status");
+    const choice = { look: "", plano: "" };
+    const ticketNo = "#" + Math.floor(1000 + Math.random() * 9000) + "-666";
+    $("tTag").textContent = `INGRESSO Nº ${ticketNo} · PISTA DO AMOR 🖤`;
+
+    $("ticoImg").src = TICO;
+
+    if (DATA) $("tData").textContent = DATA; else { $("dtData").remove(); $("tData").remove(); }
+    if (LOCAL) $("tLocal").textContent = LOCAL; else { $("dtLocal").remove(); $("tLocal").remove(); }
+
+    function show(id) {
+      document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === id));
+      window.scrollTo(0, 0);
+    }
+
+    $("startBtn").addEventListener("click", () => show("s-ask"));
+
+    // ---------- o botão "não" que foge ----------
+    const MAX_TRIES = 12;
+    const noLabels = [
+      "Não 💸", "Quero os R$1000", "Pix caindo…", "Chave pix?", "Erro no banco 🏦",
+      "Saldo insuficiente", "Pix agendado p/ 2099", "Tenta de novo", "R$ 1,00?",
+      "R$ 0,50 e um abraço?", "Não… 😭", "Último pix…"
+    ];
+    const faces = ["🎸", "💸", "🏃‍♀️", "🏦", "💀", "🦇", "⏳", "😈", "🪙", "🫂", "🥀", "😵‍💫"];
+    const lines = [
+      "",
+      "opa! o pix de R$ 1000 fugiu junto com o botão 💸",
+      "o botão foi no camarim pedir autógrafo pro Tico",
+      "cadastrando tua chave pix… aguarde 3 a 5 anos úteis",
+      "erro 666: o banco não reconhece a palavra 'não' 💀",
+      "o Tico tá olhando torto pra tu ein 👀",
+      "pix agendado com sucesso pra 31/12/2099 ✅",
+      "esse botão foge mais que eu da academia",
+      "olha, R$ 1000 tava caro. que tal R$ 1,00?",
+      "última oferta: R$ 0,50 e um abraço apertado 🫂",
+      "até o botão tá triste de tu querer recusar 🥀",
+      "ok… o botão vai mudar de banda"
+    ];
+
+    let tries = 0;
+    let lastDodge = 0;
+    let gaveUp = false;
+
+    function dodge(px, py) {
+      if (gaveUp) return;
+      const now = Date.now();
+      if (now - lastDodge < 200) return;
+      lastDodge = now;
+
+      tries++;
+      if (navigator.vibrate) navigator.vibrate(25);
+      if (tries === 1) $("prize").classList.add("taken");
+
+      if (tries >= MAX_TRIES) return giveUp();
+
+      const i = Math.min(tries, noLabels.length - 1);
+      noBtn.textContent = noLabels[i];
+      face.textContent = faces[i];
+      statusEl.textContent = lines[i];
+
+      noBtn.style.setProperty("--s", Math.max(0.6, 1 - tries * 0.04));
+      yesBtn.style.setProperty("--s", Math.min(1.7, 1 + tries * 0.07));
+
+      moveNo(px, py);
+    }
+
+    function moveNo(px, py) {
+      const cur = noBtn.getBoundingClientRect();
+      if (!noBtn.classList.contains("fugitive")) {
+        noBtn.style.left = cur.left + "px";
+        noBtn.style.top = cur.top + "px";
+        noBtn.classList.add("fugitive");
+        noBtn.offsetWidth; // força o reflow pra animar a partir daqui
+      }
+
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const m = 14;
+      const w = noBtn.offsetWidth;
+      const h = noBtn.offsetHeight;
+      const yes = yesBtn.getBoundingClientRect();
+      if (px == null) { px = cur.left + cur.width / 2; py = cur.top + cur.height / 2; }
+
+      let best = null, bestScore = -1;
+      for (let k = 0; k < 40; k++) {
+        const x = m + Math.random() * Math.max(0, vw - w - 2 * m);
+        const y = m + Math.random() * Math.max(0, vh - h - 2 * m);
+        const hitsYes = !(x + w < yes.left - 16 || x > yes.right + 16 || y + h < yes.top - 16 || y > yes.bottom + 16);
+        if (hitsYes) continue;
+        const dFinger = Math.hypot(x + w / 2 - px, y + h / 2 - py);
+        const score = Math.min(dFinger, 320) + Math.random() * 80;
+        if (score > bestScore) { bestScore = score; best = { x, y }; }
+      }
+      if (!best) best = { x: m, y: m };
+
+      noBtn.style.left = best.x + "px";
+      noBtn.style.top = best.y + "px";
+    }
+
+    function giveUp() {
+      // o "não" desiste e volta pro lugar virando um "sim"
+      gaveUp = true;
+      noBtn.classList.remove("fugitive");
+      noBtn.style.left = noBtn.style.top = "";
+      noBtn.style.setProperty("--s", 1);
+      noBtn.classList.add("gave-up", "shake");
+      noBtn.textContent = "Tá bom, BORA 🤘";
+      face.textContent = "😌";
+      statusEl.textContent = "o botão virou fã do Tico. agora ele também quer ir";
+    }
+
+    // celular: foge no toque (antes do clique acontecer)
+    noBtn.addEventListener("touchstart", (e) => {
+      if (gaveUp) return;
+      e.preventDefault();
+      const t = e.touches[0];
+      dodge(t.clientX, t.clientY);
+    }, { passive: false });
+    // computador: foge quando o mouse chega perto
+    noBtn.addEventListener("mouseenter", (e) => dodge(e.clientX, e.clientY));
+    // segurança (teclado, clique que escapou etc.)
+    noBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (gaveUp) return sayYes();
+      dodge(e.clientX || null, e.clientY || null);
+    });
+
+    window.addEventListener("resize", () => {
+      if (!noBtn.classList.contains("fugitive")) return;
+      const r = noBtn.getBoundingClientRect();
+      noBtn.style.left = Math.min(r.left, window.innerWidth - r.width - 14) + "px";
+      noBtn.style.top = Math.min(r.top, window.innerHeight - r.height - 14) + "px";
+    });
+
+    // ---------- sim ----------
+    yesBtn.addEventListener("click", sayYes);
+
+    function sayYes() {
+      noBtn.hidden = true;
+      $("yesMsg").textContent = tries === 0
+        ? "Aceitou de primeira e abriu mão de R$ 1000?! 😳 isso é amor"
+        : `Tentou pegar os R$ 1000 ${tries} vez${tries > 1 ? "es" : ""} 😂 mas tudo bem, tá perdoada`;
+      show("s-yes");
+      burst(55);
+    }
+
+    // ---------- escolhas ----------
+    document.querySelectorAll(".chips").forEach((group) => {
+      group.addEventListener("click", (e) => {
+        const chip = e.target.closest(".chip");
+        if (!chip) return;
+        group.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c === chip));
+        choice[group.dataset.field] = chip.dataset.value;
+        setTimeout(() => {
+          if (group.dataset.field === "look") {
+            show("s-show");
+          } else {
+            $("tLook").textContent = choice.look;
+            $("tPlano").textContent = choice.plano;
+            show("s-ticket");
+            burst(40);
+          }
+        }, 280);
+      });
+    });
+
+    $("redoBtn").addEventListener("click", () => show("s-yes"));
+
+    $("sendBtn").addEventListener("click", () => {
+      const fuga = tries === 0
+        ? "(aceitei de primeira e abri mão dos R$ 1000 😌)"
+        : `(tentei pegar os R$ 1000 ${tries}x mas o botão fugiu 😂)`;
+      const msg = `🤘 BORA no show do Tico Santa Cruz!\nIngresso ${ticketNo} confirmado 🖤\nLook: ${choice.look}\nPlano: ${choice.plano}\n${fuga}`;
+      window.location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    });
+
+    // ---------- enfeites ----------
+    const party = ["💀", "🤘", "🖤", "🔥", "🎸", "⚡", "🦇", "🥀"];
+
+    function burst(n) {
+      const box = $("confetti");
+      for (let i = 0; i < n; i++) {
+        const s = document.createElement("span");
+        s.textContent = party[Math.floor(Math.random() * party.length)];
+        s.style.left = Math.random() * 100 + "vw";
+        s.style.fontSize = 18 + Math.random() * 18 + "px";
+        s.style.setProperty("--dx", (Math.random() * 120 - 60) + "px");
+        s.style.setProperty("--rot", (Math.random() * 720 - 360) + "deg");
+        s.style.animationDuration = 2.2 + Math.random() * 2.3 + "s";
+        s.style.animationDelay = Math.random() * 0.6 + "s";
+        s.addEventListener("animationend", () => s.remove());
+        box.appendChild(s);
+      }
+    }
+
+    (function floating() {
+      const bg = $("bg");
+      for (let i = 0; i < 14; i++) {
+        const s = document.createElement("span");
+        s.textContent = ["💀", "🖤", "🦇", "🥀", "⚡", "🤘"][i % 6];
+        s.style.left = Math.random() * 100 + "%";
+        s.style.fontSize = 14 + Math.random() * 18 + "px";
+        s.style.animationDuration = 9 + Math.random() * 10 + "s";
+        s.style.animationDelay = -Math.random() * 15 + "s";
+        bg.appendChild(s);
+      }
+    })();
+  </script>
+
+</body>
+</html>
